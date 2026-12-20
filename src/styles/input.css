@@ -1,0 +1,38 @@
+@source "../../";
+@import 'tailwindcss';
+
+.background {
+  @apply h-dvh w-full bg-[radial-gradient(circle_at_50%_50%,#563931_12%,#3C2722_50%,#32201E_76%,#261817_100%)] flex flex-col flex-1 px-20 pb-10 justify-between;
+}
+
+/* .pc {
+  @apply 
+} */
+
+.field {
+  @apply w-full max-w-400 h-full max-h-200 mx-auto rounded-[50%] border-4 border-[#9C6F44] mt-auto relative z-0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #f3d5a5 0%,
+    #e2b478 48%,
+    #c69156 85%,
+    #a6723e 100%
+  );
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.65),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 3px 6px rgba(255, 245, 225, 0.65),
+    inset 0 -6px 12px rgba(92, 54, 24, 0.55);
+}
+
+.cards {
+  @apply w-full h-full max-h-70 flex justify-center gap-3 -mt-10 relative z-10;
+}
+
+.card {
+  @apply relative flex justify-center items-center overflow-hidden w-full max-w-60 bg-[linear-gradient(120deg,#a1c4fd_0%,#c2e9fb_100%)] shadow-sm px-2 py-5 border-10 border-amber-50 rounded-2xl cursor-grab transition-transform duration-300 ease-in-out hover:scale-105 hover:-translate-y-10
+}
+
+.titleCard {
+  @apply bg-amber-50 w-full text-center p-10 rounded-br-2xl rounded-tl-2xl font-bold
+}
