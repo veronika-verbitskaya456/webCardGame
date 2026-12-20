@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Card Game</title>
     <link rel="stylesheet" href="src/styles/output.css" />
-    <script src="index.js" defer></script>
+    <script type="module" src="src/main.js" defer></script>
+    <script type="module" src="src/drag.js" defer></script>
   </head>
   <body>
     <section class="background">
@@ -21,18 +22,21 @@
           height="50"
         />
       </div>
-      <div class="field"></div>
+      <div class="field">
+        <div class="dropZone"></div>
+      </div>
       <div class="cards">
         <div class="card" draggable="true">
-          <p class="titleCard">ROCK</p>
+          <p class="titleCard">Rock</p>
         </div>
         <div class="card" draggable="true">
-          <p class="titleCard">PAPER</p>
+          <p class="titleCard">Paper</p>
         </div>
         <div class="card" draggable="true">
-          <p class="titleCard">SCISSORS</p>
+          <p class="titleCard">Scissors</p>
         </div>
       </div>
+      <button type="button" class="winnerButton">Decide the winner</button>
     </section>
   </body>
 </html>
