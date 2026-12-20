@@ -4,3 +4,4 @@ build/
 .npm/
 .eslintcache
 .prettiercache
+.env
