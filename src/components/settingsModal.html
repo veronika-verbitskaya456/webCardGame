@@ -1,0 +1,12 @@
+<dialog class="settingsDialog">
+  <div class="flex items-center justify-between pb-3 mb-4">
+    <h2 class="text-xl font-bold">Stack of steps:</h2>
+    <button type="button" class="closeSettingsButton">x</button>
+  </div>
+  <ul class="stack flex flex-col gap-2 max-h-72 overflow-y-auto pr-1 mb-4"></ul>
+  <p id="settingsError" class="text-red-600 text-xs font-semibold mb-3 hidden"></p>
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+    <button type="button" class="addStepButton">Add step</button>
+    <button type="button" id="saveSettingsBtn" class="saveSettingsButton">Apply & Restart</button>
+  </div>
+</dialog>

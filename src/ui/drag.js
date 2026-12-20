@@ -1,5 +1,5 @@
-const draggables = document.querySelectorAll('.card');
-const dropZone = document.querySelector('.dropZone');
+import { boardView } from "./boardView.js";
+
 const cardsZone = document.querySelector('.cards');
 
 document.addEventListener('dragstart', (event) => {
@@ -18,20 +18,20 @@ document.addEventListener('dragend', (event) => {
 
 document.addEventListener('click', (event) => {
   const card = event.target.closest('.card');
-  if (dropZone.contains(card)) {
+  if (boardView.dropZone.contains(card)) {
     cardsZone.appendChild(card);
-    dropZone.removeChild(card);
+    boardView.dropZone.removeChild(card);
   }
 });
 
-dropZone.addEventListener('dragover', (event) => {
+boardView.dropZone.addEventListener('dragover', (event) => {
   event.preventDefault();
 });
 
-dropZone.addEventListener('drop', (event) => {
+boardView.dropZone.addEventListener('drop', (event) => {
   event.preventDefault();
   const currentCard = document.querySelector('.isDragging');
   if (currentCard) {
-    dropZone.appendChild(currentCard);
+    boardView.dropZone.appendChild(currentCard);
   }
 });
