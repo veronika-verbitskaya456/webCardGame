@@ -189,8 +189,41 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
   .relative {
     position: relative;
+  }
+  .-top-3 {
+    top: calc(var(--spacing) * -3);
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .-bottom-3 {
+    bottom: calc(var(--spacing) * -3);
+  }
+  .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
+  }
+  .-left-6 {
+    left: calc(var(--spacing) * -6);
+  }
+  .-left-10 {
+    left: calc(var(--spacing) * -10);
+  }
+  .-left-12 {
+    left: calc(var(--spacing) * -12);
+  }
+  .-left-15 {
+    left: calc(var(--spacing) * -15);
+  }
+  .left-6 {
+    left: calc(var(--spacing) * 6);
+  }
+  .z-20 {
+    z-index: 20;
   }
   .mb-1 {
     margin-bottom: var(--spacing);
@@ -207,11 +240,23 @@
   .hidden {
     display: none;
   }
+  .table {
+    display: table;
+  }
   .max-h-72 {
     max-height: calc(var(--spacing) * 72);
   }
   .w-full {
     width: 100%;
+  }
+  .max-w-2 {
+    max-width: calc(var(--spacing) * 2);
+  }
+  .max-w-70 {
+    max-width: calc(var(--spacing) * 70);
+  }
+  .max-w-100 {
+    max-width: calc(var(--spacing) * 100);
   }
   .max-w-130 {
     max-width: calc(var(--spacing) * 130);
@@ -222,6 +267,12 @@
   .flex-1 {
     flex: 1;
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
   .cursor-grab {
     cursor: grab;
   }
@@ -230,6 +281,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .resize {
+    resize: both;
   }
   .flex-col {
     flex-direction: column;
@@ -356,6 +410,15 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .break-words {
+    overflow-wrap: break-word;
+  }
+  .wrap-break-word {
+    overflow-wrap: break-word;
+  }
+  .whitespace-normal {
+    white-space: normal;
+  }
   .text-amber-50 {
     color: var(--color-amber-50);
   }
@@ -368,12 +431,19 @@
   .text-red-600 {
     color: var(--color-red-600);
   }
+  .underline {
+    text-decoration-line: underline;
+  }
   .opacity-50 {
     opacity: 50%;
   }
   .shadow-md {
     --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
   .transition-transform {
     transition-property: transform, translate, scale, rotate;
@@ -401,7 +471,7 @@
 }
 .background {
   display: flex;
-  height: 100dvh;
+  height: calc(100dvh - 4rem);
   width: 100%;
   flex: 1;
   flex-direction: column;
@@ -427,10 +497,11 @@
   margin-inline: auto;
   margin-top: calc(var(--spacing) * 5);
   display: flex;
-  height: 100%;
-  max-height: calc(var(--spacing) * 200);
+  height: 58dvh;
+  max-height: calc(var(--spacing) * 400);
   width: 100%;
   max-width: calc(var(--spacing) * 300);
+  flex-shrink: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -461,9 +532,9 @@
   position: relative;
   z-index: 20;
   display: flex;
-  height: 100%;
-  max-height: calc(var(--spacing) * 70);
+  height: calc(var(--spacing) * 70);
   width: 100%;
+  flex-shrink: 0;
   --tw-translate-y: calc(var(--spacing) * -10);
   translate: var(--tw-translate-x) var(--tw-translate-y);
   justify-content: center;
@@ -522,7 +593,7 @@
 }
 .winnerButton {
   position: absolute;
-  bottom: calc(var(--spacing) * 120);
+  bottom: calc(var(--spacing) * 110);
   left: calc(var(--spacing) * 100);
   z-index: 10;
   margin-top: calc(var(--spacing) * 2);
@@ -552,9 +623,9 @@
 }
 .nextButton {
   position: absolute;
-  bottom: calc(var(--spacing) * 120);
+  bottom: calc(var(--spacing) * 110);
   left: calc(var(--spacing) * 100);
-  z-index: 10;
+  z-index: 12;
   margin-top: calc(var(--spacing) * 2);
   max-width: calc(var(--spacing) * 80);
   cursor: pointer;
@@ -696,6 +767,11 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-scale-x {
   syntax: "*";
   inherits: false;
@@ -753,6 +829,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;

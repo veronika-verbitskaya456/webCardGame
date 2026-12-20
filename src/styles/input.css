@@ -2,7 +2,7 @@
 @import 'tailwindcss';
 
 .background {
-  @apply h-dvh w-full bg-[radial-gradient(circle_at_50%_50%,#563931_12%,#3C2722_50%,#32201E_76%,#261817_100%)] flex flex-col flex-1 px-20 pb-10 justify-between;
+  @apply h-[calc(100dvh-4rem)] w-full bg-[radial-gradient(circle_at_50%_50%,#563931_12%,#3C2722_50%,#32201E_76%,#261817_100%)] flex flex-col flex-1 px-20 pb-10 justify-between;
 }
 
 .pc {
@@ -10,7 +10,7 @@
 }
 
 .field {
-  @apply w-full max-w-300 h-full max-h-200 mx-auto rounded-[50%] border-4 border-[#9C6F44] mt-5 relative z-0 flex gap-3 flex-col items-center justify-center;
+  @apply w-full max-w-300 h-[58dvh] max-h-400 shrink-0 mx-auto rounded-[50%] border-4 border-[#9C6F44] mt-5 relative z-0 flex gap-3 flex-col items-center justify-center;
   background: radial-gradient(
     ellipse at 50% 45%,
     #f3d5a5 0%,
@@ -30,7 +30,7 @@
 }
 
 .cards {
-  @apply w-full h-full max-h-70 flex justify-center gap-3 -translate-y-10 relative z-20;
+  @apply w-full h-70 shrink-0 flex justify-center gap-3 -translate-y-10 relative z-20;
 }
 
 .card {
@@ -42,7 +42,7 @@
 }
 
 .winnerButton {
-  @apply p-3 bg-amber-50 rounded-2xl max-w-80 cursor-pointer mt-2 self-center hover:bg-amber-200 absolute left-100 bottom-120 z-10
+  @apply p-3 bg-amber-50 rounded-2xl max-w-80 cursor-pointer mt-2 self-center hover:bg-amber-200 absolute left-100 bottom-110 z-10
 }
 
 .isDragging {
@@ -58,7 +58,7 @@
 }
 
 .nextButton {
-  @apply p-3 bg-amber-50 rounded-2xl max-w-80 cursor-pointer mt-2 self-center hover:bg-amber-200 absolute left-100 bottom-120 z-10
+  @apply p-3 bg-amber-50 rounded-2xl max-w-80 cursor-pointer mt-2 self-center hover:bg-amber-200 absolute left-100 bottom-110 z-12
 }
 
 .settingsDialog {
