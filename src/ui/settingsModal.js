@@ -1,3 +1,5 @@
+import modalHtml from '../components/settingsModal.html?raw';
+
 const GOOD_NAMES = [
   'Lightning',
   'Shield',
@@ -21,12 +23,7 @@ function getRandomGoodName(existingVariants) {
 }
 
 export async function initSettingsModal({ stack, onSave }) {
-  const response = await fetch('src/components/settingsModal.html');
-  if (!response.ok) {
-    throw new Error(`Failed to load settingsModal.html: ${response.status}`);
-  }
-  const html = await response.text();
-  document.body.insertAdjacentHTML('beforeend', html);
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
   const dialog = document.querySelector('.settingsDialog');
   const stackList = dialog.querySelector('.stack');
   const errorText = dialog.querySelector('#settingsError');

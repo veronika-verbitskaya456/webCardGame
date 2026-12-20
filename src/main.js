@@ -25,14 +25,6 @@ async function startNewRound() {
   boardView.resetBoard(currentRound.cryptoComputerChoice);
 }
 
-function addComputerCard() {
-  const computerCard = createCard('?');
-  computerCard.draggable = false;
-  computerCard.classList.add('computerCard');
-  boardView.dropZone.appendChild(computerCard);
-  return computerCard;
-}
-
 const winnerButton = document.querySelector('.winnerButton');
 winnerButton.addEventListener('click', () => {
   if (boardView.dropZone.childElementCount < 2) {
@@ -64,7 +56,7 @@ boardView.verifyButton.addEventListener('click', async () => {
   boardView.showVerifyStatus(isValid);
 });
 
-const settingsModal = await initSettingsModal({
+const settingsModal = initSettingsModal({
   stack: state.stack,
   onSave: startNewRound,
 });
