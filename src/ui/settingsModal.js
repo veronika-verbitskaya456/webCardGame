@@ -22,7 +22,7 @@ function getRandomGoodName(existingVariants) {
   }
 }
 
-export async function initSettingsModal({ stack, onSave }) {
+export function initSettingsModal({ stack, onSave }) {
   document.body.insertAdjacentHTML('beforeend', modalHtml);
   const dialog = document.querySelector('.settingsDialog');
   const stackList = dialog.querySelector('.stack');
