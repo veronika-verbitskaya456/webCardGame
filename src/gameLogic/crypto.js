@@ -7,8 +7,8 @@ function generateSecret() {
 }
 
 export async function defineComputerChoice(stack) {
-  const randomChoice = stack[Math.floor(Math.random() * stack.length)];
+  const computerChoice = stack[Math.floor(Math.random() * stack.length)];
   const secret = generateSecret();
-  const cryptoRandomChoice = await signHmac(secret, randomChoice);
-  return { randomChoice, secret, cryptoRandomChoice };
+  const cryptoComputerChoice = await signHmac(secret, computerChoice);
+  return { computerChoice, secret, cryptoComputerChoice };
 }
